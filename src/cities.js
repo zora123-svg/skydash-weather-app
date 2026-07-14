@@ -55,3 +55,9 @@ export const WEATHER_CODES = {
 }
 
 export const getCondition = (code) => WEATHER_CODES[code] ?? { label: 'Unknown', icon: '❓' }
+
+// Converts a compass degree reading into a short cardinal direction label.
+export const getWindDirection = (degrees) => {
+  const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
+  return directions[Math.round(degrees / 45) % 8]
+}
